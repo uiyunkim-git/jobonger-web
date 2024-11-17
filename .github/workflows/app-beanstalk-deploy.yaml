@@ -72,7 +72,7 @@ jobs:
           region: ${{ secrets.AWS_REGION }}
           environment_name: ${{ env.EB_ENVIRONMENT_NAME }}
           application_name: ${{ env.EB_APPLICATION_NAME }}
-          deployment_package: deploy_${{ env.IMAGE_TAG }}.zip
+          deployment_package: app/deploy_${{ env.IMAGE_TAG }}.zip
           version_label: BUILD::${{ steps.current-time.outputs.formattedTime }}::${{ env.IMAGE_TAG }}
           version_description: Version BUILD::${{ steps.current-time.outputs.formattedTime }}::${{ env.IMAGE_TAG }} deployed via github actions
           wait_for_deployment: 60

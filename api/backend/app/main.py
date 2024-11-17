@@ -1,5 +1,4 @@
 from fastapi import FastAPI
-from .router import router as plugin_router
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
@@ -13,8 +12,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-app.include_router(plugin_router, prefix="/api")
 
 @app.get("/")
 @app.get("/health")

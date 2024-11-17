@@ -1,10 +1,27 @@
-FROM python:3.11
+FROM python:3.11-slim
 
-WORKDIR /code
-COPY ./requirements.txt /code/requirements.txt
+RUN python -m pip install --upgrade pip && \
+    apt-get update && \
+    apt-get install -y libgl1-mesa-dev && \
+    apt-get install -y libgtk2.0-dev && \
+    apt-get install -y default-libmysqlclient-dev && \
+    apt-get install -y build-essential && \
+    rm -rf /var/lib/apt/lists/* && \
+    apt-get purge --auto-remove && \
+    apt-get clean
 
-RUN pip install setuptools
-RUN pip install --no-cache-dir --upgrade -r /code/requirements.txt
-COPY ./app /code/app
+COPY ./requirements.txt ./src/requirements.txt
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "80"]
+RUN pip install --trusted-host pypi.python.org --trusted-host files.pythonhosted.org --trusted-host pypi.org --upgrade pip
+RUN pip3 install --no-cache-dir -r ./src/requirements.txt
+
+COPY ./ ./src
+
+WORKDIR /src
+
+EXPOSE 80
+
+ENV STAGE=PROD
+
+RUN ["chmod", "+x", "run_gunicorn.sh"]
+CMD ["sh", "run_gunicorn.sh"]

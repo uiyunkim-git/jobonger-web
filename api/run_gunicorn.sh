@@ -1,0 +1,1 @@
+gunicorn -k gthread --workers=1 --threads=4 --bind 0:80 config.wsgi:application

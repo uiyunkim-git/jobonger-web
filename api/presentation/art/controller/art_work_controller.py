@@ -17,6 +17,10 @@ from presentation.art.spec.request_spec.art_work_upload_spec import ArtWorkUploa
 from presentation.art.spec.response_spec.artwork_list_spec import ArtWorkListResponseSpec
 
 
+from PIL import Image
+import requests
+from io import BytesIO
+
 class ArtWorkController(viewsets.ViewSet):
     queryset = None
 
@@ -39,7 +43,16 @@ class ArtWorkController(viewsets.ViewSet):
     def list(self, request: Request):
         art_work_list = list(self._get_base_query())
         _data = {"art_work_list": art_work_list}
-        return Response(ArtWorkListResponseSpec(_data).data, status=status.HTTP_200_OK)
+
+        temp_data = []
+        for d in _data:
+            response = requests.get(d["image_url"])
+            image = Image.open(BytesIO(response.content))
+            d["width"] = image.size[0]
+            d['height'] = image.size[1]
+            temp_data.append(d)
+
+        return Response(ArtWorkListResponseSpec(temp_data).data, status=status.HTTP_200_OK)
 
     @extend_schema(
         tags=["ArtWork"],

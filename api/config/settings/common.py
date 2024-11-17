@@ -27,7 +27,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0"]
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0", "jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com"]
 
 # Application definition
 
@@ -140,6 +140,7 @@ CORS_ALLOW_METHODS = (
 )
 CORS_ALLOWED_ORIGINS = [
     "https://port-0-makers-server-kvmh2mlk2tveuc.sel4.cloudtype.app",
+    "jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com",
     "https://chunun.kr",
     "https://klyrics.vercel.app",
     "https://pepe-click.vercel.app",
@@ -171,6 +172,7 @@ CORS_ALLOW_HEADERS = [
 # ---------
 CSRF_TRUSTED_ORIGINS = [
     "https://port-0-makers-server-kvmh2mlk2tveuc.sel4.cloudtype.app",
+    "jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com",
     "https://chunun.kr",
     "https://klyrics.vercel.app",
     "https://pepe-click.vercel.app",

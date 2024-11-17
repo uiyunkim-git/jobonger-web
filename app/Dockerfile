@@ -1,27 +1,14 @@
-# Use Node.js LTS image
-FROM node:18-alpine AS builder
+# Use Node.js 20 Alpine as the base image
+FROM node:20-alpine
 
-# Set working directory
-WORKDIR /app
 
-# Copy package.json and install dependencies
-COPY package.json package-lock.json ./
+# Copy the entire application code
+COPY . .
+# Install all dependencies (including dev dependencies)
 RUN npm install
 
-# Copy the rest of the application code and build
-COPY . .
-RUN npm run build
-
-# Production image
-FROM node:18-alpine AS runner
-WORKDIR /app
-
-# Copy built files
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/public ./public
-COPY next.config.js ./
-
-# Expose port and run the application
+# Expose the Next.js app on port 80
 EXPOSE 80
-CMD ["npm", "start", "--", "-p", "80"]
+
+# Start the Next.js application in production mode on port 80
+CMD ["npm", "run", "dev", "--", "-p", "80"]

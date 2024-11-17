@@ -12,8 +12,8 @@ on:
 
 env:
   # AWS & Elastic Beanstalk
-  EB_APPLICATION_NAME: neuro-moment-api
-  EB_ENVIRONMENT_NAME: env-neuro-moment-api
+  EB_APPLICATION_NAME: jobonger
+  EB_ENVIRONMENT_NAME: Jobonger-env-git-action
 
 jobs:
   deploy:

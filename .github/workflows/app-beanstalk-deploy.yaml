@@ -27,7 +27,7 @@ jobs:
         id: get-image-tag
         run: |
           COMMIT_HASH=$(echo "$GITHUB_SHA" | cut -c 1-7)
-          echo "IMAGE_TAG=${COMMIT_HASH:=latest}" >> $GITHUB_ENV
+          echo "IMAGE_TAG=${{ env.SERVICE_NAME }}-${COMMIT_HASH:=latest}" >> $GITHUB_ENV
 
       - name: Generate environment variables file for production
         id: generate-env-prod

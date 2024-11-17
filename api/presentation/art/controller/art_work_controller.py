@@ -46,10 +46,10 @@ class ArtWorkController(viewsets.ViewSet):
 
         temp_data = []
         for d in _data["art_work_list"]:
-            response = requests.get(d["image_url"])
+            response = requests.get(d.image_url)
             image = Image.open(BytesIO(response.content))
-            d["width"] = image.size[0]
-            d['height'] = image.size[1]
+            d.width = image.size[0]
+            d.height = image.size[1]
             temp_data.append(d)
 
         return Response(ArtWorkListResponseSpec(temp_data).data, status=status.HTTP_200_OK)

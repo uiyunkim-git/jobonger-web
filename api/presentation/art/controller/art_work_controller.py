@@ -42,17 +42,16 @@ class ArtWorkController(viewsets.ViewSet):
     )
     def list(self, request: Request):
         art_work_list = list(self._get_base_query())
-        _data = {"art_work_list": art_work_list}
 
         temp_data = []
-        for d in _data["art_work_list"]:
+        for d in art_work_list:
             response = requests.get(d.image_url)
             image = Image.open(BytesIO(response.content))
             d.width = image.size[0]
             d.height = image.size[1]
             temp_data.append(d)
 
-        return Response(ArtWorkListResponseSpec(temp_data).data, status=status.HTTP_200_OK)
+        return Response(ArtWorkListResponseSpec({"art_work_list": temp_data}).data, status=status.HTTP_200_OK)
 
     @extend_schema(
         tags=["ArtWork"],

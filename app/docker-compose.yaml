@@ -2,14 +2,14 @@ version: '3.0'
  
 services:
   api:
-    build: api/backend/
+    build: app/
     ports:
       - "80:80"
     networks:
-      - api-network
+      - app-network
 
 networks:
-  api-network:
+  app-network:
     driver: bridge
 
 

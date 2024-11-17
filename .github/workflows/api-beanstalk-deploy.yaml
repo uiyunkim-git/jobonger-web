@@ -5,7 +5,7 @@ on:
     branches: [main]
 
     paths:
-      - "docker-compose.yaml"
+      - "api/docker-compose.yaml"
       - "api/**"
   
   workflow_dispatch:
@@ -13,7 +13,7 @@ on:
 env:
   # AWS & Elastic Beanstalk
   EB_APPLICATION_NAME: jobonger
-  EB_ENVIRONMENT_NAME: Jobonger-env-git-deploy
+  EB_ENVIRONMENT_NAME: jobonger-api-env
 
 jobs:
   deploy:

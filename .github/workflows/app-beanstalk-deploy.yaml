@@ -1,0 +1,78 @@
+name: CI/CD on main branch
+
+on:
+  push:
+    branches: [main]
+
+    paths:
+      - "app/docker-compose.yaml"
+      - "app/**"
+  
+  workflow_dispatch:
+
+env:
+  # AWS & Elastic Beanstalk
+  EB_APPLICATION_NAME: jobonger
+  EB_ENVIRONMENT_NAME: jobonger-app-env
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@master
+
+      - name: Get image tag
+        id: get-image-tag
+        run: |
+          COMMIT_HASH=$(echo "$GITHUB_SHA" | cut -c 1-7)
+          echo "IMAGE_TAG=${COMMIT_HASH:=latest}" >> $GITHUB_ENV
+
+      - name: Generate environment variables file for production
+        id: generate-env-prod
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          AWS_S3_BUCKET_NAME: ${{ secrets.AWS_S3_BUCKET_NAME }}
+        run: |
+          touch .env
+          echo "AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID" >> .env
+          echo "AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY" >> .env
+          echo "AWS_REGION=$AWS_REGION" >> .env
+          echo "AWS_S3_BUCKET_NAME=$AWS_S3_BUCKET_NAME" >> .env
+      - name: Generate deployment package
+        id: generate-deploy-package
+        run: |
+          touch .env
+          echo IMAGE_TAG=${{ env.IMAGE_TAG }} >> .env
+          zip -r deploy_${{ env.IMAGE_TAG }}.zip * .[^.]*
+
+      - name: Get current time
+        uses: josStorer/get-current-time@v2.0.2
+        id: current-time
+        with:
+          format: YYYYMMDD_HH-mm-ss
+          utcOffset: "+09:00"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Beanstalk Deploy
+        uses: einaregilsson/beanstalk-deploy@v21
+        with:
+          aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          region: ${{ secrets.AWS_REGION }}
+          environment_name: ${{ env.EB_ENVIRONMENT_NAME }}
+          application_name: ${{ env.EB_APPLICATION_NAME }}
+          deployment_package: deploy_${{ env.IMAGE_TAG }}.zip
+          version_label: BUILD::${{ steps.current-time.outputs.formattedTime }}::${{ env.IMAGE_TAG }}
+          version_description: Version BUILD::${{ steps.current-time.outputs.formattedTime }}::${{ env.IMAGE_TAG }} deployed via github actions
+          wait_for_deployment: 60
+          wait_for_environment_recovery: 120

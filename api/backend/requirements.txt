@@ -1,0 +1,8 @@
+fastapi
+pydantic
+requests
+uvicorn
+numpy
+pymongo[srv]==3.11
+motor
+tornado

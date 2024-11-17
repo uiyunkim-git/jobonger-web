@@ -23,5 +23,5 @@ COPY --from=builder /app/public ./public
 COPY next.config.js ./
 
 # Expose port and run the application
-EXPOSE 3000
-CMD ["npm", "start"]
+EXPOSE 80
+CMD ["npm", "start", "--", "-p", "80"]

@@ -45,7 +45,7 @@ class ArtWorkController(viewsets.ViewSet):
         _data = {"art_work_list": art_work_list}
 
         temp_data = []
-        for d in _data:
+        for d in _data["art_work_list"]:
             response = requests.get(d["image_url"])
             image = Image.open(BytesIO(response.content))
             d["width"] = image.size[0]

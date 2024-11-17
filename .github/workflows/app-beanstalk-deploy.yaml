@@ -22,8 +22,6 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@master
-        with:
-          path: app
 
       - name: Get image tag
         id: get-image-tag
@@ -47,6 +45,7 @@ jobs:
       - name: Generate deployment package
         id: generate-deploy-package
         run: |
+          cd app
           touch .env
           echo IMAGE_TAG=${{ env.IMAGE_TAG }} >> .env
           zip -r deploy_${{ env.IMAGE_TAG }}.zip * .[^.]*

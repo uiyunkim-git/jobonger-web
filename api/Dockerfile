@@ -15,6 +15,7 @@ COPY ./requirements.txt ./src/requirements.txt
 RUN pip install --trusted-host pypi.python.org --trusted-host files.pythonhosted.org --trusted-host pypi.org --upgrade pip
 RUN pip3 install --no-cache-dir -r ./src/requirements.txt
 
+
 COPY ./ ./src
 
 WORKDIR /src

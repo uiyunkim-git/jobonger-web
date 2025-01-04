@@ -9,7 +9,7 @@ export default function Page() {
 			title: "Tropical Organism",
 			description:
 				"A vivid display of warm colors representing the tropical heat.",
-			type: "Oil on canvas",
+			type: "Oil on canvass",
 			size: "40x30 inches",
 			imageUrl: "/sample1.png",
 			artist: "June Kim",

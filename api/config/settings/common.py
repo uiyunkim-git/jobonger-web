@@ -28,7 +28,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 DEBUG = True
 
 # ALLOWED_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0", "jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com"]
-ALLOWED_HOSTS =  ['*']
+ALLOWED_HOSTS = ['*']
 
 # Application definition
 

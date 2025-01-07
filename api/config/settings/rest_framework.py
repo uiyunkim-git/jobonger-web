@@ -4,6 +4,7 @@
      - https://drf-spectacular.readthedocs.io/en/latest/
      - https://techblog.yogiyo.co.kr/django-rest-framework-api-document-generator-feat-drf-spectacular-585fcabec404
 """
+
 # DRF Spectacular
 REST_FRAMEWORK = {
     # YOUR SETTINGS  drf의 schema 클래스를 drf-specacular의 AutoSchema로 교체해줍니다.

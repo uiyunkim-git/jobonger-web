@@ -1,6 +1,9 @@
 import uuid
+from io import BytesIO
 
+import requests
 from drf_spectacular.utils import extend_schema
+from PIL import Image
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import NotFound
@@ -16,10 +19,6 @@ from presentation.art.spec.request_spec.art_work_carousel_spec import ArtWorkCar
 from presentation.art.spec.request_spec.art_work_upload_spec import ArtWorkUploadRequestSpec
 from presentation.art.spec.response_spec.artwork_list_spec import ArtWorkListResponseSpec
 
-
-from PIL import Image
-import requests
-from io import BytesIO
 
 class ArtWorkController(viewsets.ViewSet):
     queryset = None
@@ -43,15 +42,7 @@ class ArtWorkController(viewsets.ViewSet):
     def list(self, request: Request):
         art_work_list = list(self._get_base_query())
 
-        temp_data = []
-        for d in art_work_list:
-            response = requests.get(d.image_url)
-            image = Image.open(BytesIO(response.content))
-            d.width = image.size[0]
-            d.height = image.size[1]
-            temp_data.append(d)
-
-        return Response(ArtWorkListResponseSpec({"art_work_list": temp_data}).data, status=status.HTTP_200_OK)
+        return Response(ArtWorkListResponseSpec({"art_work_list": art_work_list}).data, status=status.HTTP_200_OK)
 
     @extend_schema(
         tags=["ArtWork"],

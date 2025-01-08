@@ -90,6 +90,10 @@ class ArtWorkController(viewsets.ViewSet):
             key=f"artwork/{str(uuid.uuid4())}.{extension}",
         )
 
+        # image file width 와 height 계산하기.
+        _image = Image.open(image_file)
+        width, height = _image.size
+
         # 받은 이미지 url 을 기반으로 DB 에 저장하기.
         ArtWork.objects.create(
             artist_id=artist.id,
@@ -99,5 +103,7 @@ class ArtWorkController(viewsets.ViewSet):
             material=material,
             size=size,
             year=year,
+            width=width,
+            height=height
         )
         return Response({}, status=status.HTTP_200_OK)

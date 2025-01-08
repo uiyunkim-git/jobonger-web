@@ -141,7 +141,8 @@ CORS_ALLOW_METHODS = (
 )
 CORS_ALLOWED_ORIGINS = [
     "https://port-0-makers-server-kvmh2mlk2tveuc.sel4.cloudtype.app",
-    "jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com",
+    "https://jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com",
+    "http://jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com",
     "https://chunun.kr",
     "https://klyrics.vercel.app",
     "https://pepe-click.vercel.app",
@@ -173,7 +174,8 @@ CORS_ALLOW_HEADERS = [
 # ---------
 CSRF_TRUSTED_ORIGINS = [
     "https://port-0-makers-server-kvmh2mlk2tveuc.sel4.cloudtype.app",
-    "jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com",
+    "https://jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com",
+    "http://jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com",
     "https://chunun.kr",
     "https://klyrics.vercel.app",
     "https://pepe-click.vercel.app",

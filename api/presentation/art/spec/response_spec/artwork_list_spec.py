@@ -18,6 +18,9 @@ class ArtistWorkItem(serializers.Serializer):
     size = serializers.CharField()
     year = serializers.IntegerField()
 
+    width = serializers.IntegerField(allow_null=True)
+    height = serializers.IntegerField(allow_null=True)
+
 
 class ArtWorkListResponseSpec(serializers.Serializer):
     art_work_list = serializers.ListSerializer(child=ArtistWorkItem())

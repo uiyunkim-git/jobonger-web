@@ -20,5 +20,8 @@ class ArtWork(models.Model):
     size = models.CharField(max_length=255, null=True)
     year = models.IntegerField(null=True)
 
+    width = models.IntegerField(null=True)
+    height = models.IntegerField(null=True)
+
     class Meta:
         db_table = "art_work"

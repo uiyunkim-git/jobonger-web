@@ -6,6 +6,8 @@ services:
       - "80:80"
     networks:
       - api-network
+    env_file:
+      - .env
 
 networks:
   api-network:

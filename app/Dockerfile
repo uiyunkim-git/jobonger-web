@@ -10,7 +10,5 @@ RUN npm install
 # Expose the Next.js app on port 80
 EXPOSE 80
 
-
-
 # Start the Next.js application in production mode on port 80
 CMD ["npm", "run", "dev", "--", "-p", "80"]

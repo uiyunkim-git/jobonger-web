@@ -2,8 +2,7 @@
 import axios from "axios";
 
 export const getArtList = async () => {
-	const baseUrl =
-		"http://jobonger-api-env.eba-rmwwpza2.ap-northeast-2.elasticbeanstalk.com";
+	const baseUrl = process.env.API_BASE_URL || "https://api.example.com";
 	const apiURL = `${baseUrl}/art/art_work/`;
 	console.log("API called");
 	try {

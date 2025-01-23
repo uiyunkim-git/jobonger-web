@@ -8,7 +8,6 @@ services:
       - api-network
     env_file:
       - .env
-
 networks:
   api-network:
     driver: bridge
